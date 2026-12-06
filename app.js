@@ -68,7 +68,7 @@ function configureMotion() {
       }
     });
   }, { threshold: 0.05, rootMargin: '0px 0px -24px 0px' });
-  document.querySelectorAll('.section-title, .service, .quote-card, .featured > a, .project-head, .project-review, .gallery .image-button, .about-strip > div, .video-grid > article, .contact-band > div').forEach(element => {
+  document.querySelectorAll('.block-title, .panel, .note, .grade, .featured > a, .sheet-side, .gallery .shot, .portrait-copy, .reel, .spec-row, .pour-inner > div').forEach(element => {
     // Content already on screen remains visible immediately.
     if (element.getBoundingClientRect().top < window.innerHeight - 24) return;
     element.classList.add('motion-reveal');
@@ -83,3 +83,16 @@ window.addEventListener('hashchange', () => {
   target?.classList.add('is-visible');
   target?.querySelectorAll('.motion-reveal').forEach(element => element.classList.add('is-visible'));
 });
+
+// Vateret i headeren viser hvor langt ned på siden du er.
+const level = document.querySelector('.level');
+if (level) {
+  let ticking = false;
+  const updateLevel = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    level.style.setProperty('--scroll', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0);
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(updateLevel); } }, { passive: true });
+  updateLevel();
+}
