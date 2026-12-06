@@ -10,10 +10,11 @@
   --concrete-3: #a9a397;
   --ink: #1c1b19;
   --ink-2: #3a3833;
-  --ply: #3f2519;        /* filmbelagt forskalingsfinér */
-  --ply-2: #55321f;
-  --ply-edge-a: #d8b47f; /* finérkant */
-  --ply-edge-b: #b98d55;
+  --cast: #3b3b38;       /* mørk, stålglattet betong */
+  --cast-2: #4c4b47;     /* prefabrikkert betongelement */
+  --steel: #2a2c2e;
+  --rebar-a: #7a5a43;    /* armeringsjern med rustfilm */
+  --rebar-b: #4b3426;
   --rule: #f2c230;       /* tommestokk */
   --spray: #ff5b1a;      /* markeringsspray */
   --rust: #a8471f;       /* logo-rust, mørknet for kontrast */
@@ -28,8 +29,14 @@
   --grain: url("assets/concrete-grain.svg");
   /* Bordforskaling: 12 cm bord med skjøter og variasjon i tonen */
   --boards:
-    repeating-linear-gradient(180deg, transparent 0 94px, rgba(28,27,25,.10) 94px 95px, rgba(255,255,255,.22) 95px 96px),
-    repeating-linear-gradient(180deg, rgba(255,255,255,.07) 0 96px, rgba(0,0,0,.035) 96px 192px, rgba(255,255,255,.03) 192px 288px, rgba(0,0,0,.05) 288px 384px, transparent 384px 480px);
+    radial-gradient(ellipse 38% 22% at 18% 30%, rgba(0,0,0,.045), transparent 70%),
+    radial-gradient(ellipse 30% 26% at 78% 62%, rgba(255,255,255,.12), transparent 70%),
+    radial-gradient(ellipse 26% 18% at 52% 88%, rgba(0,0,0,.035), transparent 70%),
+    repeating-linear-gradient(180deg, transparent 0 94px, rgba(28,27,25,.06) 94px 95px, rgba(255,255,255,.14) 95px 96px);
+  /* Glattemerker etter betonghelikopter */
+  --trowel:
+    repeating-radial-gradient(circle at 0 0, transparent 0 52px, rgba(255,255,255,.035) 52px 54px, transparent 54px 70px),
+    repeating-radial-gradient(circle at 100% 100%, transparent 0 60px, rgba(0,0,0,.06) 60px 62px, transparent 62px 80px);
   /* Stagehull i et fast rutenett */
   --tieholes: radial-gradient(circle at center, #8f897e 0 4px, #b5afa4 4px 6px, rgba(255,255,255,.35) 6px 7px, transparent 7.5px);
 }
@@ -46,6 +53,7 @@ body {
   color: var(--ink);
   background-color: var(--concrete);
   background-image: var(--grain), var(--boards);
+  background-attachment: scroll;
   overflow-x: hidden;
 }
 img { display: block; max-width: 100%; height: auto; }
@@ -98,31 +106,25 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .textlink:hover { background-size: 100% 100%; color: var(--ink); }
 .textlink-light { color: var(--paper); }
 
-/* ---------- Tommestokk ---------- */
+/* ---------- Toppstripe med armeringsjern ---------- */
 .rule {
   position: relative; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-  min-height: 40px; padding: 0 var(--pad);
-  background: var(--rule); color: var(--ink);
+  min-height: 42px; padding: 0 var(--pad) 8px;
+  background-color: var(--steel); color: #cfcac0;
+  background-image: var(--grain);
   font-family: var(--mono); font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
-  overflow: hidden; border-bottom: 2px solid var(--ink);
 }
-.rule-ticks {
-  position: absolute; inset: 0; display: flex; pointer-events: none;
+.rule::after { /* kamstål */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px;
   background:
-    repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 10px) left top / 100% 7px no-repeat,
-    repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 50px) left top / 100% 12px no-repeat,
-    repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 10px) left bottom / 100% 5px no-repeat;
+    repeating-linear-gradient(70deg, transparent 0 5px, rgba(0,0,0,.45) 5px 7px),
+    linear-gradient(180deg, #9a7458, var(--rebar-a) 40%, var(--rebar-b));
+  box-shadow: 0 2px 0 var(--ink);
 }
-.rule-ticks span { flex: 0 0 100px; padding: 12px 0 0 4px; font-size: .62rem; opacity: .55; color: var(--ink); }
-.rule-ticks span:nth-child(2n)::after { /* leddet på tommestokken */
-  content: ""; position: absolute; transform: translate(70px, 4px); width: 6px; height: 6px; border-radius: 50%; background: #8a6d12; box-shadow: inset 0 0 0 1.5px var(--ink);
-}
-.rule-ticks span:nth-child(2n) { background: linear-gradient(90deg, rgba(0,0,0,.16) 0 1px, transparent 1px) 100% 0 / 2px 100% no-repeat; }
-.rule-label, .rule-call { position: relative; z-index: 1; background: var(--rule); padding: .15rem .5rem; margin-top: 12px; }
-.rule-call { background: var(--ink); color: var(--rule); text-decoration: none; padding: .25rem .65rem; }
-.rule-call b { color: #fff; }
-.rule-call:hover { background: var(--spray); color: var(--ink); }
-.rule-call:hover b { color: var(--ink); }
+.rule-label::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: .6rem; background: var(--spray); border-radius: 50%; vertical-align: 1px; }
+.rule-call { background: var(--spray); color: var(--ink); text-decoration: none; padding: .3rem .7rem; }
+.rule-call b { color: var(--ink); }
+.rule-call:hover { background: var(--rule); }
 
 /* ---------- Header ---------- */
 .site-head {
@@ -170,7 +172,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
   mask-image: linear-gradient(270deg, #000 0 12%, transparent 30%);
 }
 .hero h1, .pagehead h1 {
-  font-size: clamp(3.4rem, 1.6rem + 7.4vw, 8.6rem); line-height: .93; letter-spacing: -.015em; margin-bottom: 1.6rem;
+  font-size: clamp(3.4rem, 1.6rem + 7.4vw, 8.6rem); line-height: .99; letter-spacing: -.015em; margin-bottom: 1.6rem;
 }
 .hero h1 span, .pagehead h1 span { display: block; }
 .hero h1 em, .pagehead h1 em {
@@ -198,21 +200,18 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .mould { position: relative; margin: 0; padding-top: 2.4rem; }
 .mould-plain { padding-top: 0; }
 .mould-frame {
-  position: relative; padding: 14px;
-  background:
-    linear-gradient(var(--ply), var(--ply)) padding-box,
-    repeating-linear-gradient(90deg, var(--ply-edge-a) 0 3px, var(--ply-edge-b) 3px 5px);
-  border: 5px solid transparent;
-  box-shadow: 14px 16px 0 rgba(28,27,25,.18), 0 1px 0 rgba(255,255,255,.4) inset;
+  position: relative; padding: 20px;
+  background-color: #bab5ab;
+  background-image:
+    radial-gradient(circle at 10px 10px, #4a4843 0 3px, #8b867c 3px 5px, transparent 5.5px),
+    radial-gradient(circle at calc(100% - 10px) 10px, #4a4843 0 3px, #8b867c 3px 5px, transparent 5.5px),
+    radial-gradient(circle at 10px calc(100% - 10px), #4a4843 0 3px, #8b867c 3px 5px, transparent 5.5px),
+    radial-gradient(circle at calc(100% - 10px) calc(100% - 10px), #4a4843 0 3px, #8b867c 3px 5px, transparent 5.5px),
+    var(--grain), var(--trowel);
+  box-shadow: inset 2px 2px 0 rgba(255,255,255,.45), inset -3px -3px 0 rgba(0,0,0,.2), 14px 16px 0 rgba(28,27,25,.2);
 }
+.mould-frame img { box-shadow: inset 0 0 0 1px rgba(0,0,0,.3), 0 0 0 2px rgba(0,0,0,.18); }
 .mould-frame img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: contrast(1.04) saturate(.92); }
-.clamp {
-  position: absolute; width: 58px; height: 22px; background: linear-gradient(180deg, #2e5fa8, #1f4683); border: 2px solid var(--ink);
-  box-shadow: 3px 3px 0 rgba(0,0,0,.25);
-}
-.clamp::before { content: ""; position: absolute; left: 50%; top: -14px; width: 6px; height: 48px; margin-left: -3px; background: linear-gradient(90deg, #888, #ddd, #777); border: 1px solid var(--ink); }
-.clamp-a { top: -11px; left: 18%; }
-.clamp-b { bottom: -11px; right: 14%; }
 .photo-note {
   position: absolute; left: -2.2rem; bottom: -2.4rem; width: min(290px, 80%);
   background: var(--paper); padding: 1rem 1.1rem; border: 2px solid var(--ink);
@@ -263,40 +262,45 @@ p { margin: 0 0 1em; max-width: 62ch; }
   background: repeating-linear-gradient(90deg, var(--chalk) 0 40px, rgba(59,123,209,.55) 40px 46px, var(--chalk) 46px 120px);
   opacity: .55; filter: blur(.6px);
 }
-.block.ply, .pagehead + .block.ply { max-width: none; }
-.ply {
+.block.cast, .pagehead + .block.cast { max-width: none; }
+.cast {
   color: var(--paper);
-  background-color: var(--ply);
+  background-color: var(--cast);
   background-image:
     var(--grain),
-    radial-gradient(circle at 26px 26px, #1c100a 0 4px, transparent 5px),
-    linear-gradient(115deg, rgba(255,255,255,.04), transparent 40%, rgba(0,0,0,.12) 70%, rgba(255,255,255,.03)),
-    linear-gradient(90deg, transparent calc(100% - 2px), rgba(0,0,0,.35) 0);
-  background-size: auto, 300px 300px, auto, 600px 100%;
+    radial-gradient(circle at 48px 50%, #1b1b1a 0 4px, #66645e 4px 6.5px, rgba(255,255,255,.08) 6.5px 7.5px, transparent 8px),
+    radial-gradient(circle at 48px 50%, #1b1b1a 0 4px, #66645e 4px 6.5px, rgba(255,255,255,.08) 6.5px 7.5px, transparent 8px),
+    var(--trowel),
+    radial-gradient(ellipse 40% 30% at 20% 20%, rgba(255,255,255,.05), transparent 70%),
+    radial-gradient(ellipse 35% 40% at 85% 75%, rgba(0,0,0,.18), transparent 70%);
+  background-size: auto, 288px 48px, 288px 48px, 180px 180px, auto, auto;
+  background-position: 0 0, 0 0, 0 100%, 0 0, 0 0, 0 0;
+  background-repeat: repeat, repeat-x, repeat-x, repeat, no-repeat, no-repeat;
+  border-block: 2px solid var(--ink);
 }
-.ply::before { display: none; }
-.ply > * { max-width: calc(var(--max) - 2 * var(--pad)); margin-left: auto; margin-right: auto; }
-.ply h2, .ply h3 { color: #fff; }
+.cast::before { display: none; }
+.cast > * { max-width: calc(var(--max) - 2 * var(--pad)); margin-left: auto; margin-right: auto; }
+.cast h2, .cast h3 { color: #fff; }
 .block-title { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
 .block-title > div { max-width: 760px; }
 .block-title h2, .block-title .h2 { margin-bottom: 0; }
 .block-title > p { max-width: 44ch; margin: 0; }
-.ply .block-title > p { color: #e6dccb; }
+.cast .block-title > p { color: #dcd8cf; }
 .fineprint { margin-top: 2rem; font-family: var(--mono); font-size: .75rem; letter-spacing: .03em; color: var(--ink-2); max-width: none; }
 
-/* ---------- Tjenestepaneler (forskalingsplater) ---------- */
+/* ---------- Tjenestepaneler (betongelementer) ---------- */
 .panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2.4vw, 2rem); }
 .panel {
   position: relative; display: flex; flex-direction: column; text-decoration: none; color: var(--paper);
-  background: var(--ply-2); padding: 12px 12px 1.6rem;
-  border: 4px solid transparent;
-  border-image: repeating-linear-gradient(0deg, var(--ply-edge-a) 0 3px, var(--ply-edge-b) 3px 5px) 4;
+  background-color: var(--cast-2); background-image: var(--grain), var(--trowel);
+  padding: 14px 14px 1.8rem;
+  box-shadow: inset 3px 3px 0 rgba(255,255,255,.1), inset -4px -4px 0 rgba(0,0,0,.3), 10px 12px 0 rgba(0,0,0,.28);
   transition: transform .2s ease;
 }
 .panel:hover { transform: translateY(-6px) rotate(-.4deg); }
 .panel::before, .panel::after { /* stagehull */
   content: ""; position: absolute; bottom: 1rem; width: 12px; height: 12px; border-radius: 50%;
-  background: radial-gradient(circle, #120a06 0 3px, #6b4a35 3px 5px, transparent 6px);
+  background: radial-gradient(circle, #161615 0 3px, #77746d 3px 5px, transparent 6px);
 }
 .panel::before { left: 1rem; }
 .panel::after { right: 1rem; }
@@ -309,7 +313,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
 }
 .panel h3 { display: flex; justify-content: space-between; gap: 1rem; margin: 1.3rem .6rem .6rem; color: #fff; }
 .panel:hover h3 { color: var(--rule); }
-.panel p { margin: 0 .6rem 1rem; color: #e3d8c6; font-size: .97rem; }
+.panel p { margin: 0 .6rem 1rem; color: #d6d2c9; font-size: .97rem; }
 
 /* ---------- Kundelapper ---------- */
 .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.2rem, 3vw, 2.4rem); align-items: start; }
@@ -365,7 +369,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .pour {
   position: relative; padding: clamp(4rem, 9vw, 7.5rem) var(--pad);
   background: var(--spray); color: var(--ink);
-  background-image: var(--grain), repeating-linear-gradient(-45deg, rgba(0,0,0,.05) 0 2px, transparent 2px 9px);
+  background-image: var(--grain), var(--trowel);
   border-top: 14px solid var(--ink);
   border-image: repeating-linear-gradient(-45deg, var(--ink) 0 18px, var(--rule) 18px 36px) 14;
 }
@@ -419,7 +423,7 @@ p { margin: 0 0 1em; max-width: 62ch; }
 .spec-row:hover { background: rgba(255,255,255,.05); padding-left: 1rem; }
 .spec-no { font-family: var(--stencil); font-weight: 900; font-size: 3rem; line-height: .8; color: var(--rule); }
 .spec-row h3 { margin: 0; }
-.spec-row p { margin: 0; color: #e3d8c6; }
+.spec-row p { margin: 0; color: #d6d2c9; }
 
 /* ---------- Prosjektark ---------- */
 .sheet {
