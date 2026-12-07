@@ -68,7 +68,7 @@ function configureMotion() {
       }
     });
   }, { threshold: 0.05, rootMargin: '0px 0px -24px 0px' });
-  document.querySelectorAll('.block-title, .panel, .note, .grade, .featured > a, .sheet-side, .gallery .shot, .portrait-copy, .reel, .spec-row, .pour-inner > div').forEach(element => {
+  document.querySelectorAll('.heading-row, .svc, .quote, .collage > a, .tom-text, .tom-photo, .proj-lead, .gallery .shot, .reel, .spec-row, .wide-slab, .pour-row, .slab-intro').forEach(element => {
     // Content already on screen remains visible immediately.
     if (element.getBoundingClientRect().top < window.innerHeight - 24) return;
     element.classList.add('motion-reveal');
@@ -84,8 +84,8 @@ window.addEventListener('hashchange', () => {
   target?.querySelectorAll('.motion-reveal').forEach(element => element.classList.add('is-visible'));
 });
 
-// Vateret i headeren viser hvor langt ned på siden du er.
-const level = document.querySelector('.level');
+// Dybdemåleren i skinnen viser hvor langt ned i snittet du har gravd.
+const level = document.querySelector('.depth');
 if (level) {
   let ticking = false;
   const updateLevel = () => {
